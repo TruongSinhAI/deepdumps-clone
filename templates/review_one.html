@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="q">
+  <div class="qtext">{{ q.exam_que|qhtml|safe }}</div>
+  {% if q.opts %}{% for o in q.opts %}<div class="opt">{{ o }}</div>{% endfor %}{% endif %}
+  <div class="ans"><b>Đáp án:</b> {{ q.exam_ans|safe }}</div>
+  {% if q.exam_ans_desc %}<div class="exp"><b>Giải thích:</b> {{ q.exam_ans_desc|safe }}</div>{% endif %}
+</div>
+<a class="btn ghost" href="{{ url_for('exams', stream=stream) }}">← Về danh sách</a>
+{% endblock %}

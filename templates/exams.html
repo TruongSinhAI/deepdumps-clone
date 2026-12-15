@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ stream|title }} — Exams</h1>
+<div class="list">
+{% for p in papers %}
+<div class="row">
+  <div><b>{{ p.papername }}</b> — {{ p.papertitle }} <span class="muted">({{ p.fetched }} câu)</span></div>
+  <a class="btn" href="{{ url_for('practice', stream=stream, paperid=p.paperid, n=10) }}">Practice 10</a>
+  <a class="btn ghost" href="{{ url_for('practice', stream=stream, paperid=p.paperid, n=50) }}">50</a>
+</div>
+{% endfor %}
+</div>
+{% endblock %}

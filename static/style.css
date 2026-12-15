@@ -1,0 +1,27 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e6edf7}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:#101a2e;border-bottom:1px solid #1e2a44}
+.brand{color:#7dd3fc;font-weight:700;text-decoration:none;font-size:18px}
+.out{color:#94a3b8;text-decoration:none}
+main{max-width:980px;margin:0 auto;padding:24px}
+h1{font-size:24px}
+.sub{color:#94a3b8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.card{background:#101a2e;border:1px solid #1e2a44;border-radius:10px;padding:14px;text-decoration:none;color:#e6edf7;display:flex;justify-content:space-between;align-items:center}
+.card:hover{border-color:#7dd3fc}
+.card span{color:#94a3b8;font-size:12px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#101a2e;border:1px solid #1e2a44;border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.muted{color:#64748b}
+.btn{background:#0ea5e9;color:#fff;border:0;border-radius:8px;padding:8px 14px;text-decoration:none;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;border:1px solid #334155;color:#cbd5e1}
+.btn.big{width:100%;padding:12px;font-size:16px;margin-top:14px}
+.q{background:#101a2e;border:1px solid #1e2a44;border-radius:10px;padding:16px;margin-bottom:14px}
+.q.ok{border-color:#22c55e}.q.bad{border-color:#ef4444}
+.qtext img{max-width:100%}
+.opt{display:block;padding:8px 10px;border:1px solid #1e2a44;border-radius:8px;margin-top:6px;cursor:pointer}
+.opt.pick{border-color:#7dd3fc}
+.ans{margin-top:10px;color:#86efac}
+.exp{margin-top:8px;color:#cbd5e1;font-size:14px}
+.err{background:#7f1d1d;padding:8px;border-radius:8px;margin-bottom:10px}
+.loginform{max-width:340px;display:flex;flex-direction:column;gap:10px}
+.loginform input{padding:10px;border-radius:8px;border:1px solid #334155;background:#0b1220;color:#fff}
+.free{width:100%;margin-top:8px;padding:8px;border-radius:8px;border:1px solid #334155;background:#0b1220;color:#fff}

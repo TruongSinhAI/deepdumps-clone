@@ -1,0 +1,128 @@
+import os, re, sqlite3, random, html
+from flask import Flask, g, render_template, request, redirect, url_for, session, abort
+
+DB = os.environ.get("DB_PATH", "/data/deepdumps.db")
+USER = os.environ.get("APP_USER", "admin")
+PASS = os.environ.get("APP_PASS", "changeme")
+app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET", "x" * 32)
+
+def db():
+    if "db" not in g:
+        g.db = sqlite3.connect(DB)
+        g.db.row_factory = sqlite3.Row
+    return g.db
+
+@app.teardown_appcontext
+def close(e):
+    if "db" in g: g.db.close()
+
+LI_RE = re.compile(r"<li[^>]*>(.*?)</li>", re.S | re.I)
+TAG_RE = re.compile(r"<[^>]+>")
+
+def clean(h):
+    if not h: return ""
+    h = re.sub(r"<br\s*/?>", "\n", h)
+    h = re.sub(r"<img[^>]*>", "", h)
+    h = TAG_RE.sub("", h)
+    return html.unescape(h).strip()
+
+def options_of(q):
+    items = LI_RE.findall(q["exam_que"] or "")
+    opts = [clean(i) for i in items]
+    return [o for o in opts if o] or None
+
+def ans_matches(ans, chosen_idx, opts):
+    a = (ans or "").strip()
+    if re.fullmatch(r"[A-E]", a):
+        return chosen_idx == ord(a) - 65
+    m = re.search(r"<p>\s*([A-E])\s*</p>", a)
+    if m:
+        return chosen_idx == ord(m.group(1)) - 65
+    if opts and chosen_idx is not None:
+        return clean(a).lower() == (opts[chosen_idx] or "").lower()
+    return False
+
+@app.template_filter("qhtml")
+def qhtml(h):
+    h = re.sub(r"</?(html|head|body)[^>]*>", "", h or "")
+    return h
+
+def login_required(f):
+    def w(*a, **k):
+        if not session.get("u"):
+            return redirect(url_for("login", next=request.path))
+        return f(*a, **k)
+    w.__name__ = f.__name__
+    return w
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    err = ""
+    if request.method == "POST":
+        if request.form.get("u") == USER and request.form.get("p") == PASS:
+            session["u"] = USER
+            return redirect(request.args.get("next") or url_for("index"))
+        err = "Sai tài khoản hoặc mật khẩu"
+    return render_template("login.html", err=err)
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("index"))
+
+@app.route("/")
+def index():
+    rows = db().execute("SELECT * FROM streams ORDER BY count DESC").fetchall()
+    return render_template("index.html", streams=rows)
+
+@app.route("/<stream>")
+def exams(stream):
+    rows = db().execute(
+        "SELECT * FROM papers WHERE stream=? ORDER BY papername", (stream,)).fetchall()
+    if not rows: abort(404)
+    return render_template("exams.html", stream=stream, papers=rows)
+
+@app.route("/<stream>/<paperid>/practice")
+@login_required
+def practice(stream, paperid):
+    n = min(int(request.args.get("n", 10)), 50)
+    rows = db().execute(
+        "SELECT * FROM questions WHERE stream=? AND paperid=? ORDER BY RANDOM() LIMIT ?",
+        (stream, paperid, n)).fetchall()
+    qs = []
+    for q in rows:
+        d = dict(q)
+        d["opts"] = options_of(q)
+        qs.append(d)
+    return render_template("practice.html", stream=stream, paperid=paperid, qs=qs)
+
+@app.route("/<stream>/<paperid>/submit", methods=["POST"])
+@login_required
+def submit(stream, paperid):
+    ids = [int(x) for x in request.form.getlist("qid")]
+    rows = []
+    for i in ids:
+        q = db().execute("SELECT * FROM questions WHERE id=?", (i,)).fetchone()
+        if not q: continue
+        d = dict(q)
+        d["opts"] = options_of(q)
+        sel = request.form.get(f"q{i}")
+        d["sel"] = int(sel) if sel is not None and sel != "" else None
+        d["ok"] = ans_matches(q["exam_ans"], d["sel"], d["opts"])
+        rows.append(d)
+    correct = sum(1 for r in rows if r["ok"])
+    return render_template("review.html", stream=stream, paperid=paperid,
+                           qs=rows, correct=correct, total=len(rows))
+
+@app.route("/<stream>/<paperid>/review/<int:qid>")
+@login_required
+def review_one(stream, paperid, qid):
+    q = db().execute("SELECT * FROM questions WHERE id=? AND stream=? AND paperid=?",
+                     (qid, stream, paperid)).fetchone()
+    if not q: abort(404)
+    d = dict(q); d["opts"] = options_of(q)
+    return render_template("review_one.html", q=d, stream=stream, paperid=paperid)
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8090)))
