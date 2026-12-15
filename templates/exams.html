@@ -1,12 +1,15 @@
 {% extends "base.html" %}
 {% block body %}
-<h1>{{ stream|title }} — Exams</h1>
+<h1>{{ stream|title }} <span class="pill">{{ papers|length }} exams</span></h1>
+<p class="sub">Chọn exam để luyện — câu hỏi random, chấm điểm + giải thích ngay.</p>
 <div class="list">
 {% for p in papers %}
 <div class="row">
-  <div><b>{{ p.papername }}</b> — {{ p.papertitle }} <span class="muted">({{ p.fetched }} câu)</span></div>
-  <a class="btn" href="{{ url_for('practice', stream=stream, paperid=p.paperid, n=10) }}">Practice 10</a>
-  <a class="btn ghost" href="{{ url_for('practice', stream=stream, paperid=p.paperid, n=50) }}">50</a>
+  <div><b>{{ p.papername }}</b><div class="meta">{{ p.papertitle }} · {{ p.fetched }} câu</div></div>
+  <div style="display:flex;gap:8px">
+    <a class="btn" href="{{ url_for('practice', stream=stream, paperid=p.paperid, n=10) }}">Practice 10</a>
+    <a class="btn ghost" href="{{ url_for('practice', stream=stream, paperid=p.paperid, n=50) }}">50</a>
+  </div>
 </div>
 {% endfor %}
 </div>

@@ -7,6 +7,18 @@ PASS = os.environ.get("APP_PASS", "changeme")
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET", "x" * 32)
 
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS streams(key TEXT PRIMARY KEY, value TEXT, count INT);
+CREATE TABLE IF NOT EXISTS papers(stream TEXT, paperid TEXT, papername TEXT, papertitle TEXT,
+  fetched INT, PRIMARY KEY(stream, paperid));
+CREATE TABLE IF NOT EXISTS questions(id INTEGER PRIMARY KEY AUTOINCREMENT,
+  stream TEXT, paperid TEXT, qnum INT, topic INT, verified INT,
+  exam_que TEXT, exam_ans TEXT, exam_ans_desc TEXT, is_doubt INT);
+CREATE INDEX IF NOT EXISTS ix_q_paper ON questions(stream, paperid);
+"""
+with sqlite3.connect(DB) as _c:
+    _c.executescript(SCHEMA)
+
 def db():
     if "db" not in g:
         g.db = sqlite3.connect(DB)

@@ -1,13 +1,14 @@
 {% extends "base.html" %}
 {% block body %}
-<h1>{{ paperid|upper }} — Practice ({{ qs|length }} câu)</h1>
+<h1>{{ paperid|upper }} <span class="pill">{{ qs|length }} câu</span></h1>
+<p class="sub">Mock test — chọn đáp án rồi Submit để xem điểm + giải thích.</p>
 <form method="post" action="{{ url_for('submit', stream=stream, paperid=paperid) }}">
 {% for q in qs %}
 <div class="q">
   <div class="qtext">{{ q.exam_que|qhtml|safe }}</div>
   {% if q.opts %}
     {% for o in q.opts %}
-    <label class="opt"><input type="radio" name="q{{ q.id }}" value="{{ loop.index0 }}"> {{ o }}</label>
+    <label class="opt"><input type="radio" name="q{{ q.id }}" value="{{ loop.index0 }}"> <span>{{ o }}</span></label>
     {% endfor %}
   {% else %}
     <input class="free" type="text" name="q{{ q.id }}" placeholder="Trả lời...">

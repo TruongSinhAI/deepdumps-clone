@@ -1,18 +1,18 @@
 {% extends "base.html" %}
 {% block body %}
-<h1>Results: {{ correct }}/{{ total }} đúng</h1>
+<div class="score"><span class="big">{{ correct }}/{{ total }}</span>
+  <div><b>Kết quả mock test</b><div class="meta">{{ 'Giỏi lắm!' if correct==total else ('Cố lên!' if correct>=total/2 else 'Ôn lại nhiều nhé.') }}</div></div>
+</div>
 {% for q in qs %}
 <div class="q {{ 'ok' if q.ok else 'bad' }}">
   <div class="qtext">{{ q.exam_que|qhtml|safe }}</div>
   {% if q.opts %}
     {% for o in q.opts %}
-    <div class="opt {{ 'pick' if loop.index0==q.sel }} {{ 'right' if (q.exam_ans is none) else '' }}">
-      {{ '✓' if (q.ok and loop.index0==q.sel) or (not q.ok and loop.index0==q.sel) else '' }} {{ o }}
-    </div>
+    <div class="opt {{ 'pick' if loop.index0==q.sel }}">{{ '✓ ' if (q.ok and loop.index0==q.sel) else '' }}{{ o }}</div>
     {% endfor %}
   {% endif %}
   <div class="ans"><b>Đáp án:</b> {{ q.exam_ans|safe }}</div>
-  {% if q.exam_ans_desc %}<div class="exp"><b>Giải thích:</b> {{ q.exam_ans_desc|safe }}</div>{% endif %}
+  {% if q.exam_ans_desc %}<div class="exp">{{ q.exam_ans_desc|safe }}</div>{% endif %}
 </div>
 {% endfor %}
 <a class="btn" href="{{ url_for('practice', stream=stream, paperid=paperid, n=10) }}">Try Again</a>

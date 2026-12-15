@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block body %}
 <h1>Login</h1>
+<p class="sub">Tài khoản duy nhất — chỉ mình bạn vào được.</p>
 <form method="post" class="loginform">
   {% if err %}<div class="err">{{ err }}</div>{% endif %}
   <input name="u" placeholder="Username" required>

@@ -1,11 +1,15 @@
 {% extends "base.html" %}
 {% block body %}
-<h1>Choose Provider</h1>
-<p class="sub">Tất cả provider và số đề thi khả dụng.</p>
+<div class="hero">
+  <span class="tag">FULL QUESTION BANK</span>
+  <h1>Choose your provider</h1>
+  <p class="sub">{{ streams|length }} providers — mọi exam, đáp án + giải thích đầy đủ.</p>
+</div>
 <div class="grid">
 {% for s in streams %}
 <a class="card" href="{{ url_for('exams', stream=s.value) }}">
   <b>{{ s.key }}</b><span>{{ s.count }} exams</span>
+  <span class="go">→</span>
 </a>
 {% endfor %}
 </div>
