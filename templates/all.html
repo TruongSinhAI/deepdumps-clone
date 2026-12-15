@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ paperid|upper }} — Full bank <span class="pill">{{ tot }} câu</span></h1>
+<p class="sub">Trang {{ page }}/{{ pages }} — toàn bộ câu hỏi của đề, kèm đáp án + giải thích.</p>
+{% for q in qs %}
+<div class="q">
+  <div class="qtext"><b style="color:var(--mut)">#{{ q.qnum }}</b> {{ q.exam_que|qhtml|safe }}</div>
+  {% if q.opts %}
+    {% for o in q.opts %}
+    <div class="opt">{{ o }}</div>
+    {% endfor %}
+  {% endif %}
+  <div class="ans"><b>Đáp án:</b> {{ q.exam_ans|safe }}</div>
+  {% if q.exam_ans_desc %}<div class="exp">{{ q.exam_ans_desc|safe }}</div>{% endif %}
+</div>
+{% endfor %}
+<div style="display:flex;gap:10px;justify-content:center;margin-top:20px">
+  {% if page > 1 %}<a class="btn ghost" href="{{ url_for('full_bank', stream=stream, paperid=paperid, page=page-1) }}">← Trước</a>{% endif %}
+  {% if page < pages %}<a class="btn ghost" href="{{ url_for('full_bank', stream=stream, paperid=paperid, page=page+1) }}">Sau →</a>{% endif %}
+</div>
+{% endblock %}

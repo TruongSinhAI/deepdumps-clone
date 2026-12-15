@@ -138,6 +138,23 @@ def submit(stream, paperid):
     return render_template("review.html", stream=stream, paperid=paperid,
                            qs=rows, correct=correct, total=len(rows))
 
+@app.route("/<stream>/<paperid>/all")
+@login_required
+def full_bank(stream, paperid):
+    page = max(int(request.args.get("page", 1)), 1)
+    per = 100
+    tot = db().execute("SELECT COUNT(*) c FROM questions WHERE stream=? AND paperid=?",
+                       (stream, paperid)).fetchone()["c"]
+    rows = db().execute(
+        "SELECT * FROM questions WHERE stream=? AND paperid=? ORDER BY qnum LIMIT ? OFFSET ?",
+        (stream, paperid, per, (page - 1) * per)).fetchall()
+    qs = []
+    for q in rows:
+        d = dict(q); d["opts"] = options_of(q); qs.append(d)
+    pages = max((tot + per - 1) // per, 1)
+    return render_template("all.html", stream=stream, paperid=paperid, qs=qs,
+                           page=page, pages=pages, tot=tot)
+
 @app.route("/<stream>/<paperid>/review/<int:qid>")
 @login_required
 def review_one(stream, paperid, qid):
