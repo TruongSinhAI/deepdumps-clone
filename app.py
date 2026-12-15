@@ -97,7 +97,9 @@ def logout():
 @app.route("/")
 def index():
     rows = db().execute("SELECT * FROM streams ORDER BY count DESC").fetchall()
-    return render_template("index.html", streams=rows)
+    tot = db().execute("SELECT COUNT(*) c FROM questions").fetchone()["c"]
+    np = db().execute("SELECT COUNT(*) c FROM papers").fetchone()["c"]
+    return render_template("index.html", streams=rows, tot=tot, np=np)
 
 @app.route("/<stream>")
 def exams(stream):

@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block body %}
 <div class="hero">
-  <span class="tag">FULL QUESTION BANK</span>
-  <h1>Choose your provider</h1>
-  <p class="sub">{{ streams|length }} providers — mọi exam, đáp án + giải thích đầy đủ.</p>
+  <span class="count">{{ "{:,}".format(tot) }} câu hỏi · {:,} đề · {} provider</span>
+  <h1>Chọn provider để luyện thi</h1>
+  <p class="sub">Toàn bộ ngân hàng câu hỏi của DeepDumps — đáp án và giải thích cho từng câu, không giới hạn.</p>
 </div>
 <div class="grid">
 {% for s in streams %}

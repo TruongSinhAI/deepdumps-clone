@@ -4,8 +4,10 @@
 <p class="sub">Tài khoản duy nhất — chỉ mình bạn vào được.</p>
 <form method="post" class="loginform">
   {% if err %}<div class="err">{{ err }}</div>{% endif %}
-  <input name="u" placeholder="Username" required>
-  <input name="p" type="password" placeholder="Password" required>
+  <label>Username</label>
+  <input name="u" required>
+  <label>Password</label>
+  <input name="p" type="password" required>
   <button class="btn big" type="submit">Login</button>
 </form>
 {% endblock %}
