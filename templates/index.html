@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block body %}
 <div class="hero">
-  <span class="count">{{ "{:,}".format(tot) }} câu hỏi · {:,} đề · {} provider</span>
+  <span class="count">{{ "{:,} câu hỏi · {:,} đề · {} provider".format(tot, np, streams|length) }}</span>
   <h1>Chọn provider để luyện thi</h1>
   <p class="sub">Toàn bộ ngân hàng câu hỏi của DeepDumps — đáp án và giải thích cho từng câu, không giới hạn.</p>
 </div>
