@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS questions(id INTEGER PRIMARY KEY AUTOINCREMENT,
 CREATE INDEX IF NOT EXISTS ix_q_paper ON questions(stream, paperid);
 """
 # Seed DB from committed gzip parts on first boot (DB too big for git as-is).
-if not os.path.getsize(DB):
+if not (os.path.exists(DB) and os.path.getsize(DB)):
     import subprocess, glob
     parts = sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "deepdumps.db.gz.part*")))
     if parts:
