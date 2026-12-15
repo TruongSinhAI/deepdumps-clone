@@ -16,6 +16,17 @@ CREATE TABLE IF NOT EXISTS questions(id INTEGER PRIMARY KEY AUTOINCREMENT,
   exam_que TEXT, exam_ans TEXT, exam_ans_desc TEXT, is_doubt INT);
 CREATE INDEX IF NOT EXISTS ix_q_paper ON questions(stream, paperid);
 """
+# Seed DB from committed gzip parts on first boot (DB too big for git as-is).
+if not os.path.getsize(DB):
+    import subprocess, glob
+    parts = sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "deepdumps.db.gz.part*")))
+    if parts:
+        with open(DB, "wb") as out:
+            p1 = subprocess.Popen(["cat"] + parts, stdout=subprocess.PIPE)
+            p2 = subprocess.Popen(["gunzip"], stdin=p1.stdout, stdout=out)
+            p1.stdout.close()
+            p2.wait()
+            p1.wait()
 with sqlite3.connect(DB) as _c:
     _c.executescript(SCHEMA)
 
