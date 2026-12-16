@@ -112,9 +112,9 @@ def index():
     rows = db().execute("SELECT * FROM streams ORDER BY count DESC").fetchall()
     tot = db().execute("SELECT COUNT(*) c FROM questions").fetchone()["c"]
     np = db().execute("SELECT COUNT(*) c FROM papers").fetchone()["c"]
-    sample = db().execute("SELECT * FROM questions WHERE exam_que LIKE '%Which%OR%' LIMIT 1").fetchone()
+    sample = db().execute("SELECT * FROM questions WHERE exam_ans IN ('A','B','C','D') AND exam_que LIKE '%Which%' LIMIT 1").fetchone()
     sq = dict(sample) if sample else None
-    if sq: sq["opts"] = options_of(sample)
+    if sq: sq["opts"] = options_of(sample) or []
     return render_template("index.html", streams=rows, tot=tot, np=np, sq=sq)
 
 @app.route("/<stream>")
