@@ -60,3 +60,20 @@ h2{font:600 32px/1.15 var(--serif);letter-spacing:-.015em;color:var(--ink);margi
 .fb.bad{background:rgb(255,223,224);color:#ea2b2b}
 footer{border-top:1px solid var(--line);padding:32px 24px;text-align:center;font-size:13px;color:var(--mut)}
 @media(max-width:700px){.opts{grid-template-columns:1fr}h1{font-size:38px}.navin{padding:12px 16px}}
+/* v2.1 fixes */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+.heroq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.heroq .qtext{font-size:15px;margin:12px 0}
+.heroq .opt{box-shadow:none;margin-top:8px}
+.count{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:8px 12px;margin-bottom:24px}
+.free{width:100%;max-width:520px;margin:48px 0 0;padding:14px 16px;border:1px solid var(--line);
+  border-radius:12px;background:var(--card);font:400 15px/1.4 var(--sans);color:var(--ink)}
+.free:focus{outline:2px solid var(--ink);outline-offset:2px}
+.go{position:absolute;right:20px;top:20px;color:var(--mut);transition:transform .15s}
+.card{position:relative}
+.card:hover .go{transform:translateX(4px);color:var(--ink)}
+.btn.ghost{border-color:rgba(28,27,23,.35)}
+h1{text-wrap:balance}
+.q img,.qtext img{max-width:100%;border-radius:12px;border:1px solid var(--line)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}

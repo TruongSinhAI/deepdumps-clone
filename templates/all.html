@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block body %}
 <h1>{{ paperid|upper }} <span class="pill">Full bank · {{ tot }} câu</span></h1>
-<p class="sub">Toàn bộ ngân hàng câu hỏi kèm đáp án + giải thích. Dùng nút "Hiện giải thích" trên từng câu.</p>
+<p class="sub">Câu {(page-1)*100+1}–{(page-1)*100+qs|length} / {{ tot }} · đáp án + giải thích từng câu. Nút "Hiện giải thích" mở lời giải.</p>
 {% for q in qs %}
 <div class="q bank">
   <span class="qnum">Q{{ (page-1)*100 + loop.index }}</span>
