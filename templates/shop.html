@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Question packs</h1>
+<p class="sub">Tất cả câu hỏi + đáp án + giải thích của một stream, đóng zip, mở bằng trình duyệt hoặc in ra. Mua một lần, dùng mãi.</p>
+<div class="grid">
+{% for p in packs %}
+<div class="card"><b>{{ p.name }}</b><p class="sub">{{ p.n }} câu · zip {{ p.size }}</p>
+<a class="btn" href="/packs/{{ p.file }}">Tải {{ p.price }}</a></div>
+{% endfor %}
+</div>
+<p class="sub">Thanh toán: chuyển khoản/Momo — gửi biên nhận, tôi mở link tải trong 5 phút. Gumroad đang làm.</p>
+{% endblock %}
