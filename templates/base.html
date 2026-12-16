@@ -8,6 +8,7 @@
   <a class="brand" href="{{ url_for('index') }}"><i></i>DeepDumps</a>
   <div class="navlinks">
     <a href="{{ url_for('index') }}">Providers</a>
+    <a href="{{ url_for('search') }}">Search</a>
     {% if session.get('u') %}<a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a>{% endif %}
   </div>
 </nav>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Tìm câu hỏi</h1>
+<p class="sub">Tìm trong toàn bộ 195k câu — chữ trong đề hoặc đáp án.</p>
+<form method="get" style="display:flex;gap:10px;margin-bottom:28px">
+  <input class="free" style="margin:0" name="q" value="{{ q }}" placeholder="vd: hotspot, DHCP, AWS…">
+  <button class="btn" type="submit">Tìm</button>
+</form>
+{% for q in qs %}
+<div class="q">
+  <span class="qnum">{{ q.stream }}/{{ q.paperid }} #{{ q.qnum }}</span>
+  <div class="qtext">{{ q.exam_que|qhtml|safe }}</div>
+  <div class="ans"><b>Đáp án:</b> {{ q.exam_ans|safe }}</div>
+  {% if q.exam_ans_desc %}<div class="exp">{{ q.exam_ans_desc|safe }}</div>{% endif %}
+</div>
+{% endfor %}
+{% if q and not qs %}<p class="sub">Không thấy câu nào khớp — thử chữ ngắn hơn.</p>{% endif %}
+{% endblock %}

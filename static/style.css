@@ -82,3 +82,9 @@ h1{font-size:44px;font-weight:510;line-height:1.05;letter-spacing:-1.05px;color:
 .pager{display:flex;gap:10px;justify-content:center;margin-top:28px}
 footer{border-top:1px solid var(--b0);color:var(--dim);text-align:center;padding:28px;font-size:12.5px}
 @media (max-width:640px){h1{font-size:32px;letter-spacing:-.7px}main{padding:40px 16px 64px}}
+::selection{background:rgba(113,112,255,.35);color:var(--txt)}
+:focus-visible{outline:2px solid var(--vio);outline-offset:2px;border-radius:4px}
+*{scrollbar-width:thin;scrollbar-color:#28282c transparent}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:#28282c;border-radius:8px;border:2px solid var(--bg)}
+*::-webkit-scrollbar-track{background:transparent}

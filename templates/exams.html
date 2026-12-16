@@ -5,7 +5,7 @@
 <div class="list">
 {% for p in papers %}
 <div class="row">
-  <div><b>{{ p.papername }}</b><div class="meta">{{ p.papertitle }} · {{ p.fetched }} câu</div></div>
+  <div><b>{{ p.papername }}</b><div class="meta">{{ p.papertitle }} · {{ p.fetched }} câu{% if last.get(p.paperid) %} · lần gần {{ last[p.paperid][0] }}/{{ last[p.paperid][1] }}{% endif %}</div></div>
   <div style="display:flex;gap:8px">
     <a class="btn" href="{{ url_for('practice', stream=stream, paperid=p.paperid, n=10) }}">Practice 10</a>
     <a class="btn ghost" href="{{ url_for('practice', stream=stream, paperid=p.paperid, n=50) }}">50</a>

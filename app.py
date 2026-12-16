@@ -6,6 +6,8 @@ USER = os.environ.get("APP_USER", "admin")
 PASS = os.environ.get("APP_PASS", "changeme")
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET", "x" * 32)
+app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SECURE=True,
+                  SESSION_COOKIE_SAMESITE="Lax", PERMANENT_SESSION_LIFETIME=86400)
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS streams(key TEXT PRIMARY KEY, value TEXT, count INT);
@@ -15,6 +17,8 @@ CREATE TABLE IF NOT EXISTS questions(id INTEGER PRIMARY KEY AUTOINCREMENT,
   stream TEXT, paperid TEXT, qnum INT, topic INT, verified INT,
   exam_que TEXT, exam_ans TEXT, exam_ans_desc TEXT, is_doubt INT);
 CREATE INDEX IF NOT EXISTS ix_q_paper ON questions(stream, paperid);
+CREATE TABLE IF NOT EXISTS results(user TEXT, stream TEXT, paperid TEXT,
+  correct INT, total INT, ts INT);
 """
 # Seed DB from committed gzip parts on first boot (DB too big for git as-is).
 if not (os.path.exists(DB) and os.path.getsize(DB)):
@@ -34,7 +38,16 @@ def db():
     if "db" not in g:
         g.db = sqlite3.connect(DB)
         g.db.row_factory = sqlite3.Row
+        g.db.execute("PRAGMA journal_mode=WAL")
+        g.db.execute("PRAGMA synchronous=NORMAL")
+        g.db.execute("PRAGMA busy_timeout=5000")
+        g.db.execute("PRAGMA foreign_keys=ON")
     return g.db
+
+@app.route("/health")
+def health():
+    db().execute("SELECT 1")
+    return {"ok": True}
 
 @app.teardown_appcontext
 def close(e):
@@ -106,7 +119,10 @@ def exams(stream):
     rows = db().execute(
         "SELECT * FROM papers WHERE stream=? ORDER BY papername", (stream,)).fetchall()
     if not rows: abort(404)
-    return render_template("exams.html", stream=stream, papers=rows)
+    last = {r["paperid"]: (r["correct"], r["total"]) for r in db().execute(
+        "SELECT paperid, correct, total FROM results WHERE stream=? AND ts IN "
+        "(SELECT MAX(ts) FROM results WHERE stream=? GROUP BY paperid)", (stream, stream))}
+    return render_template("exams.html", stream=stream, papers=rows, last=last)
 
 @app.route("/<stream>/<paperid>/practice")
 @login_required
@@ -137,8 +153,26 @@ def submit(stream, paperid):
         d["ok"] = ans_matches(q["exam_ans"], d["sel"], d["opts"])
         rows.append(d)
     correct = sum(1 for r in rows if r["ok"])
+    db().execute("INSERT INTO results VALUES(?,?,?,?,?,?)",
+                 (session["u"], stream, paperid, correct, len(rows), int(__import__("time").time())))
+    db().commit()
     return render_template("review.html", stream=stream, paperid=paperid,
                            qs=rows, correct=correct, total=len(rows))
+
+@app.route("/search")
+@login_required
+def search():
+    q = (request.args.get("q") or "").strip()
+    rows = []
+    if q:
+        rows = db().execute(
+            "SELECT * FROM questions WHERE exam_que LIKE ? OR exam_ans LIKE ? LIMIT 60",
+            (f"%{q}%", f"%{q}%")).fetchall()
+        qs = []
+        for r in rows:
+            d = dict(r); d["opts"] = options_of(r); qs.append(d)
+        rows = qs
+    return render_template("search.html", q=q, qs=rows)
 
 @app.route("/<stream>/<paperid>/all")
 @login_required
