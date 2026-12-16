@@ -29,4 +29,10 @@
 <script>
 function filterP(v){v=v.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.dataset.n.includes(v)?'':'none';});}
 </script>
+<footer class="sitefoot">
+  <div>
+    <b>DeepDumps</b> — ngân hàng đề thi mở. Đồng bộ mỗi 6 giờ từ nguồn công khai.
+    <a href="{{ url_for('search') }}">Search</a> · <a href="{{ url_for('shop') }}">Shop packs</a>
+  </div>
+</footer>
 {% endblock %}

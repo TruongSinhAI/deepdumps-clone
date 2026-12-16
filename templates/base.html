@@ -13,7 +13,7 @@
     <div class="sheet"><a href="{{ url_for('index') }}">Providers</a><a href="{{ url_for('search') }}">Search</a>{% if not session.u %}<a href="{{ url_for('login') }}">Login</a>{% else %}<a href="{{ url_for('logout') }}">Logout</a>{% endif %}</div>
   </details>
   <div class="navlinks">
-    <a href="{{ url_for('index') }}" {{ 'aria-current="page"' if request.endpoint=='index' }}>Providers</a>
+    <a href="{{ url_for('index') }}" {{ 'aria-current="page"' if request.endpoint in ['index','exams','practice','full_bank','review'] }}>Providers</a>
     <a href="{{ url_for('search') }}" {{ 'aria-current="page"' if request.endpoint=='search' }}>Search</a>
     {% if session.get('u') %}<a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a>{% endif %}
   </div>
