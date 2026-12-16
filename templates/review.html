@@ -18,5 +18,5 @@
   {% if q.exam_ans_desc %}<div class="exp">{{ q.exam_ans_desc|safe }}</div>{% endif %}
 </div>
 {% endfor %}
-<a class="btn" href="{{ url_for('practice', stream=stream, paperid=paperid, n=10) }}">Try Again</a>
+<a class="btn" href="{{ url_for('practice', stream=stream, paperid=paperid, n=10) }}">Làm lại bộ 10 câu</a>
 {% endblock %}

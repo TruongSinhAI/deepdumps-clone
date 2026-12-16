@@ -21,7 +21,11 @@ nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid
 .navlinks a[aria-current]{background:var(--ink);color:var(--bg)}
 .btn:active,.opt:active{transform:scale(.98)}
 .menu summary{padding:12px;margin:-12px}
-main{max-width:1200px;margin:0 auto;padding:64px 24px 96px}
+.menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-width:44px;min-height:44px;justify-content:center;font-size:18px}
+.menu summary::-webkit-details-marker{display:none}
+.menu{display:none}
+@media(max-width:900px){.menu{display:inline-flex}.navlinks{display:none}}
+main{max-width:1280px;margin:0 auto;padding:64px 24px 96px}
 h1{font:600 clamp(40px,5.4vw,64px)/1.15 var(--serif);letter-spacing:-.02em;color:var(--ink);margin:0 0 16px;max-width:18ch}
 h1 b{font-weight:600;color:var(--txt)}
 h2{font:600 32px/1.15 var(--serif);letter-spacing:-.015em;color:var(--ink);margin:0 0 8px}
@@ -41,7 +45,7 @@ h2{font:600 32px/1.15 var(--serif);letter-spacing:-.015em;color:var(--ink);margi
 .card .sub,.card p{margin:0;font-size:14px;color:var(--mut)}
 .q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:0 0 16px}
 .qnum{font:700 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0 0 12px}
-.qtext{font-size:17px;line-height:1.55;color:var(--ink);margin:0 0 16px;max-width:70ch}
+.qtext{font-size:17px;line-height:1.55;color:var(--ink);margin:0 0 16px;max-width:85ch}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #e5e5e5;border-radius:12px;
   padding:12px 14px;cursor:pointer;font-size:15px;line-height:1.45;box-shadow:0 2px 0 rgba(28,27,23,.06)}
@@ -68,6 +72,7 @@ footer{border-top:1px solid var(--line);padding:32px 24px;text-align:center;font
 .heroq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
 .heroq .qtext{font-size:15px;margin:12px 0;max-width:60ch;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .heroq .opt{box-shadow:none;margin-top:8px}
+.heroq-stats{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:13px;color:var(--mut)}
 .count{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;
   color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:8px 12px;margin-bottom:24px}
 .free{width:100%;max-width:520px;margin:32px 0 0;padding:14px 16px;border:1px solid var(--line);
