@@ -28,7 +28,6 @@ nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid
 .menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-width:44px;min-height:44px;justify-content:center;font-size:18px}
 .menu summary::-webkit-details-marker{display:none}
 .menu{display:none}
-@media(max-width:900px){.hero{gap:8px}.menu{display:inline-flex;margin-left:auto !important}.navlinks{display:none}.menu summary{font-size:22px}main{padding:24px 16px 64px}.cta{margin:0}.count{margin-bottom:12px}}
 main{max-width:1280px;margin:0 auto;padding:64px 24px 96px}
 h1{font:600 clamp(40px,5.4vw,64px)/1.15 var(--serif);letter-spacing:-.02em;color:var(--ink);margin:0 0 16px;max-width:18ch}
 h1 b{font-weight:600;color:var(--ink)}
@@ -49,7 +48,8 @@ h2{font:600 32px/1.15 var(--serif);letter-spacing:-.015em;color:var(--ink);margi
 .card .sub,.card p{margin:0;font-size:14px;color:var(--txt)}
 .q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:0 0 16px}
 .qnum{font:700 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0 0 12px}
-.qtext img{display:block;width:100%}
+.qtext img{display:block;width:100%;max-width:none}
+.qtext p{max-width:85ch}
 .qtext{font-size:17px;line-height:1.55;color:var(--ink);margin:0 0 16px;max-width:85ch}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #e5e5e5;border-radius:12px;
@@ -90,7 +90,7 @@ footer{border-top:1px solid var(--line);padding:32px 24px;text-align:center;font
 .card:hover .go{transform:translateX(4px);color:var(--ink)}
 .btn.ghost{border-color:rgba(28,27,23,.35)}
 h1{text-wrap:balance}
-.q img,.qtext img{max-width:100%;border-radius:12px;border:1px solid var(--line);filter:saturate(.4) contrast(1.35)}
+.q img,.qtext img{max-width:100%;border-radius:12px;border:1px solid var(--line);filter:saturate(.4) contrast(1.5)}
 .bankbar .pill{padding:10px 14px;font-size:13px}
 @media(max-width:900px){.hero{grid-template-columns:1fr}}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -108,3 +108,4 @@ h1{text-wrap:balance}
 .sitefoot{border-top:1px solid var(--line);margin-top:64px;padding:32px 0;font-size:14px;color:var(--txt);
   display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .sitefoot a{color:var(--ink)}
+@media(max-width:900px){.hero{gap:8px}.menu{display:inline-flex;margin-left:auto !important}.navlinks{display:none}.menu summary{font-size:22px}main{padding:24px 16px 64px}.cta{margin:0}.count{margin-bottom:12px}}

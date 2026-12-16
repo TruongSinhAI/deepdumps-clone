@@ -83,12 +83,12 @@ def ans_matches(ans, chosen_idx, opts):
 def qhtml(h):
     h = re.sub(r"</?(html|head|body)[^>]*>", "", h or "")
     h = re.sub(r"^(HOTSPOT|MULTIPLE CHOICE|BUILD LIST|DRAG DROP|ORDER|CASE STUDY|TESTLET)\s*[-–:]\s*", "", h.strip(), flags=re.I)
-    h = re.sub(r"[⇒→➔▶]", "•", h)
+    h = re.sub(r"[⇒→➔▶⇐←⇢➜➞□▪▫]", "•", h)
     return h
 
 @app.template_filter("qbul")
 def qbul(h):
-    return re.sub(r"[⇒→➔▶]", "•", h or "")
+    return re.sub(r"[⇒→➔▶⇐←⇢➜➞□▪▫]", "•", h or "")
 
 def login_required(f):
     def w(*a, **k):
