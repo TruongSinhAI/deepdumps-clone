@@ -26,7 +26,6 @@
   {% if page<pages %}<a class="btn ghost" href="?page={{ page+1 }}">Sau →</a>{% endif %}
 </div>
 <script>
-function tg(b){b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")=="true"?"false":"true");var e=b.nextElementSibling;while(e&&!e.classList.contains('exp'))e=e.nextElementSibling;
-if(!e)return;e.classList.toggle('hid');b.textContent=e.classList.contains('hid')?'Hiện giải thích':'Ẩn giải thích';}
+function tg(b){b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")=="true"?"false":"true");var e=b.closest(".q").querySelector(".exp");if(!e)return;e.classList.toggle('hid');b.textContent=e.classList.contains('hid')?'Hiện giải thích':'Ẩn giải thích';}
 </script>
 {% endblock %}
