@@ -106,3 +106,12 @@ footer{border-top:1px solid var(--line);color:var(--dim);text-align:center;paddi
 *::-webkit-scrollbar-track{background:transparent}
 @media (max-width:900px){.hero{grid-template-columns:1fr;gap:28px}}
 @media (max-width:640px){main{padding:40px 16px 72px}.q{padding:20px 16px 16px 16px}.qnum{position:static;display:inline-block;margin-bottom:8px}nav{padding:0 16px}.navlinks{display:none}.menu{display:block}.hero{gap:20px}.sub{margin-bottom:24px}}
+/* full bank */
+.q.bank{max-width:none;padding:22px 24px 18px 78px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opts .opt{margin-top:0;cursor:default}
+.bankbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.bankbar .ans{margin-top:0}
+.btn.sm{padding:6px 12px;font-size:12.5px;border-radius:8px}
+.exp.hid{display:none}
+@media (max-width:700px){.opts{grid-template-columns:1fr}.q.bank{padding:18px 16px 14px 16px}.q.bank .qnum{position:static;display:inline-block;margin-bottom:8px}}
