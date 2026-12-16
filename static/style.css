@@ -18,9 +18,12 @@ nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid
 .navlinks{margin-left:auto;display:flex;gap:8px}
 .navlinks a{padding:10px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500}
 .navlinks a:hover{background:rgba(28,27,23,.06)}
+.navlinks a[aria-current]{background:var(--ink);color:var(--bg)}
+.btn:active,.opt:active{transform:scale(.98)}
+.menu summary{padding:12px;margin:-12px}
 main{max-width:1200px;margin:0 auto;padding:64px 24px 96px}
 h1{font:600 clamp(40px,5.4vw,64px)/1.15 var(--serif);letter-spacing:-.02em;color:var(--ink);margin:0 0 16px;max-width:18ch}
-h1 b{font-weight:600;color:var(--mut)}
+h1 b{font-weight:600;color:var(--txt)}
 h2{font:600 32px/1.15 var(--serif);letter-spacing:-.015em;color:var(--ink);margin:0 0 8px}
 .sub{font-size:16px;line-height:1.5;max-width:65ch;margin:0 0 32px}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 16px}

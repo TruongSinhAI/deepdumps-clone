@@ -3,7 +3,7 @@
 <h1>{{ paperid|upper }}</h1>
 <p class="sub"><span class="pill">Full bank · {{ tot }} câu</span> · Câu {{ (page-1)*100+1 }}–{{ (page-1)*100+qs|length }} / {{ tot }} · đáp án + giải thích từng câu.</p>
 <div class="bankbar"><button class="btn ghost sm" type="button" onclick="tgAll(this)">Hiện tất cả giải thích</button>
-<a class="btn ghost sm" href="?page={{ page-1 if page>1 else pages }}">Về trang {{ page-1 if page>1 else pages }}</a></div>
+<span class="pill">Trang {{ page }}/{{ pages }}</span></div>
 {% for q in qs %}
 <div class="q bank">
   <span class="qnum">Q{{ (page-1)*100 + loop.index }}</span>
@@ -30,5 +30,6 @@
 <script>
 function tg(b){b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")=="true"?"false":"true");var e=b.closest(".q").querySelector(".exp");if(!e)return;e.classList.toggle('hid');b.textContent=e.classList.contains('hid')?'Hiện giải thích':'Ẩn giải thích';}
 function tgAll(b){var on=b.textContent.indexOf('tất cả')<0;document.querySelectorAll('.q .exp').forEach(e=>e.classList.toggle('hid',!on));document.querySelectorAll('.q .bankbar .btn').forEach(x=>x.textContent=on?'Ẩn giải thích':'Hiện giải thích');b.textContent=on?'Ẩn tất cả giải thích':'Hiện tất cả giải thích';}
+document.querySelectorAll('.qtext img').forEach(i=>{i.style.cursor='zoom-in';i.title='Bấm để phóng to';i.onclick=()=>window.open(i.src,'_blank');});
 </script>
 {% endblock %}
