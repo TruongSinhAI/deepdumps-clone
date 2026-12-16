@@ -15,7 +15,17 @@ nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;
 .brand i{width:20px;height:20px;border-radius:6px;background:var(--cob)}
 .navlinks{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}
 .navlinks::-webkit-scrollbar{display:none}
-.navlinks a{font-size:14px;font-weight:600;color:var(--mut);padding:9px 12px;border-radius:8px;white-space:nowrap}
+.navlinks a{font-size:14px;font-weight:600;color:var(--txt);padding:9px 12px;border-radius:8px;white-space:nowrap}
+.menu{display:none}
+.menu summary{list-style:none;cursor:pointer;font-size:22px;color:var(--ink);padding:8px 10px;border:1px solid var(--line2);border-radius:9px}
+.menu summary::-webkit-details-marker{display:none}
+.sheet{position:absolute;right:16px;top:60px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(25,25,24,.12);display:flex;flex-direction:column;padding:8px;min-width:160px}
+.sheet a{padding:10px 12px;border-radius:8px;font-weight:600;color:var(--txt)}
+.sheet a:hover{background:var(--tile)}
+.cta{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+.heroq .qnum{position:static;display:inline-block;margin-bottom:10px}
+.heroq .qtext{max-height:110px;overflow:hidden;position:relative}
+.heroq .qtext::after{content:"";position:absolute;left:0;right:0;bottom:0;height:32px;background:linear-gradient(transparent,var(--paper))}
 .navlinks a:hover{color:var(--ink);background:var(--tile)}
 main{max-width:1160px;margin:0 auto;padding:72px 28px 110px}
 h1{font-family:'Fraunces',Georgia,serif;font-size:clamp(38px,6vw,64px);font-weight:600;line-height:1.04;letter-spacing:-1.2px;color:var(--ink);margin:0 0 16px}
@@ -95,4 +105,4 @@ footer{border-top:1px solid var(--line);color:var(--dim);text-align:center;paddi
 *::-webkit-scrollbar-thumb{background:#d4d2cc;border-radius:8px;border:2px solid var(--bg)}
 *::-webkit-scrollbar-track{background:transparent}
 @media (max-width:900px){.hero{grid-template-columns:1fr;gap:28px}}
-@media (max-width:640px){main{padding:40px 16px 72px}.q{padding:20px 16px 16px 16px}.qnum{position:static;display:inline-block;margin-bottom:8px}nav{padding:0 16px}}
+@media (max-width:640px){main{padding:40px 16px 72px}.q{padding:20px 16px 16px 16px}.qnum{position:static;display:inline-block;margin-bottom:8px}nav{padding:0 16px}.navlinks{display:none}.menu{display:block}.hero{gap:20px}.sub{margin-bottom:24px}}

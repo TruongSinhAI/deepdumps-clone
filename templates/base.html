@@ -2,10 +2,13 @@
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% block title %}DeepDumps Clone{% endblock %}</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=8">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=9">
 </head><body>
 <nav>
-  <a class="brand" href="{{ url_for('index') }}"><i></i>DeepDumps</a>
+  <a class="brand" href="/"><i></i>DeepDumps</a>
+  <details class="menu"><summary aria-label="Menu">≡</summary>
+    <div class="sheet"><a href="{{ url_for('index') }}">Providers</a><a href="{{ url_for('search') }}">Search</a>{% if not session.u %}<a href="{{ url_for('login') }}">Login</a>{% else %}<a href="{{ url_for('logout') }}">Logout</a>{% endif %}</div>
+  </details>
   <div class="navlinks">
     <a href="{{ url_for('index') }}">Providers</a>
     <a href="{{ url_for('search') }}">Search</a>
