@@ -12,7 +12,8 @@
 body{margin:0;background:var(--bg);color:var(--txt);font:400 16px/1.5 var(--sans);
   font-variant-numeric:tabular-nums;overflow-x:hidden}
 a{color:inherit}
-nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:16px;padding:12px 24px}
 .navin{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;gap:24px;align-items:center}
 .brand{font:600 17px/1 var(--serif);letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
 .navlinks{margin-left:auto;display:flex;gap:8px}
