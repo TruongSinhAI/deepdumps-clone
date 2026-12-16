@@ -14,5 +14,6 @@
   {% if q.exam_ans_desc %}<div class="exp">{{ q.exam_ans_desc|safe }}</div>{% endif %}
 </div>
 {% endfor %}
+{% if not q %}<p class="sub">Gõ chữ để tìm trong 195k câu.</p>{% endif %}
 {% if q and not qs %}<p class="sub">Không thấy câu nào khớp — thử chữ ngắn hơn.</p>{% endif %}
 {% endblock %}
