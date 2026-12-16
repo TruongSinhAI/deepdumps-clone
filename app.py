@@ -162,6 +162,26 @@ def submit(stream, paperid):
     return render_template("review.html", stream=stream, paperid=paperid,
                            qs=rows, correct=correct, total=len(rows))
 
+@app.route("/shop")
+def shop():
+    import os
+    d = os.path.join(os.path.dirname(__file__), 'packs')
+    prices = {'cisco':'19$','microsoft':'14$','vmware':'12$','dell':'12$','fortinet':'12$'}
+    names = {'cisco':'Cisco','microsoft':'Microsoft','vmware':'VMware','dell':'Dell','fortinet':'Fortinet'}
+    packs = []
+    for f in sorted(os.listdir(d)):
+        if not f.endswith('.zip'): continue
+        k = f[:-4]
+        packs.append({'name': names.get(k,k), 'file': f, 'price': prices.get(k,'9$'),
+                      'size': f"{os.path.getsize(os.path.join(d,f))//1024} KB"})
+    return render_template('shop.html', packs=packs)
+
+@app.route("/packs/<path:f>")
+def pack(f):
+    from flask import send_from_directory
+    import os
+    return send_from_directory(os.path.join(os.path.dirname(__file__), 'packs'), f)
+
 @app.route("/search")
 @login_required
 def search():
