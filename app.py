@@ -214,8 +214,20 @@ def search():
         rows = qs
     return render_template("search.html", q=q, qs=rows)
 
+@app.route("/robots.txt")
+def robots():
+    return "User-agent: *\nAllow: /\nSitemap: https://dumps.truongsinhai.id.vn/sitemap.xml\n"
+
+@app.route("/sitemap.xml")
+def sitemap():
+    rows = db().execute("SELECT stream, paperid, COUNT(*) c FROM questions GROUP BY stream, paperid HAVING c>=40").fetchall()
+    urls = ["https://dumps.truongsinhai.id.vn/", "https://dumps.truongsinhai.id.vn/shop"]
+    for r in rows:
+        urls.append(f"https://dumps.truongsinhai.id.vn/{r['stream']}/{r['paperid']}/all")
+    body = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
+    return app.response_class(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>', mimetype="application/xml")
+
 @app.route("/<stream>/<paperid>/all")
-@login_required
 def full_bank(stream, paperid):
     page = max(int(request.args.get("page", 1)), 1)
     per = 100

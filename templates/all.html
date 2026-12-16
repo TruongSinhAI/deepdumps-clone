@@ -1,4 +1,9 @@
 {% extends "base.html" %}
+{% block desc %}{{ paperid|upper }} ({{ stream }}) full exam bank: {{ tot }} real questions with answers and explanations. Practice free, buy the zip pack.{% endblock %}
+{% block ogtitle %}{{ paperid|upper }} — {{ tot }} real exam questions{% endblock %}
+{% block ogdesc %}Full {{ stream }} {{ paperid }} bank with answers + explanations.{% endblock %}
+{% block canon %}{{ request.url_root }}{{ stream }}/{{ paperid }}/all{% endblock %}
+{% block head %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","about":"{{ stream }} {{ paperid }}","name":"{{ paperid|upper }} practice","hasPart":[{% for q in qs[:10] %}{"@type":"Question","name":{{ q.exam_que|qhtml|safe|tojson }}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>{% endblock %}
 {% block body %}
 <h1>{{ paperid|upper }}</h1>
 <p class="sub"><span class="pill">Full bank · {{ tot }} câu</span> · Câu {{ (page-1)*100+1 }}–{{ (page-1)*100+qs|length }} / {{ tot }} · đáp án + giải thích từng câu.</p>
