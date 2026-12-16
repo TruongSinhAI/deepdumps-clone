@@ -46,11 +46,11 @@ h2{font:600 32px/1.15 var(--serif);letter-spacing:-.015em;color:var(--ink);margi
 .card:hover{border-color:var(--ink);transform:translateY(-2px)}
 .card b{display:block;font:600 17px/1.2 var(--sans);color:var(--ink);margin-bottom:8px}
 .card .sub,.card p{margin:0;font-size:14px;color:var(--txt)}
-.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:0 0 16px}
+.q{background:var(--card);border:1px solid rgba(28,27,23,.22);border-radius:16px;padding:24px;margin:0 0 16px;box-shadow:0 1px 0 rgba(28,27,23,.05)}
 .qnum{font:700 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0 0 12px}
 .qtext img{display:block;width:100%;max-width:none}
 .qtext p{max-width:85ch}
-.qtext{font-size:17px;line-height:1.55;color:var(--ink);margin:0 0 16px;max-width:85ch}
+.qtext{font-size:17px;line-height:1.55;color:var(--ink);margin:0 0 16px;max-width:none}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #e5e5e5;border-radius:12px;
   padding:12px 14px;cursor:pointer;font-size:15px;line-height:1.45;box-shadow:0 2px 0 rgba(28,27,23,.06)}
