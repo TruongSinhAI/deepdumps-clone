@@ -83,6 +83,7 @@ def ans_matches(ans, chosen_idx, opts):
 def qhtml(h):
     h = re.sub(r"</?(html|head|body)[^>]*>", "", h or "")
     h = re.sub(r"^(HOTSPOT|MULTIPLE CHOICE|BUILD LIST|DRAG DROP|ORDER|CASE STUDY|TESTLET)\s*[-–:]\s*", "", h.strip(), flags=re.I)
+    h = h.replace("⇒", "•")
     return h
 
 def login_required(f):

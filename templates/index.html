@@ -12,8 +12,8 @@
   <div class="heroq">
     <span class="qnum">SAMPLE · EN</span>
     <div class="qtext">{{ sq.exam_que|qhtml|safe }}</div>
-    {% for o in sq.opts[:2] %}<div class="opt"><span class="k">{{ 'ABCDE'[loop.index0] }}</span><span>{{ o[2:] if o[:2] in ['A. ','B. ','C. ','D. ','E. '] else o }}</span></div>{% endfor %}
-    <div class="heroq-stats">{{ "{:,} câu · {:,} đề · {} provider".format(tot, np, streams|length) }} · đồng bộ mỗi 6 giờ</div>
+    {% for o in sq.opts[:2] %}<div class="opt"><span class="k">{{ 'ABCDE'[loop.index0] }}</span><span>{{ o[2:] if o[:1] in 'ABCDE' and o[1:2]=='.' else o }}</span></div>{% endfor %}
+    <div class="heroq-stats">Đồng bộ mỗi 6 giờ từ nguồn công khai · 89 provider đang theo dõi</div>
   </div>
   {% endif %}
 </div>
