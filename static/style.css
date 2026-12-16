@@ -2,7 +2,7 @@
    one accent (lemon), hairlines not shadows, duolingo quiz tokens, 65ch measure. */
 :root{
   --bg:#f7f7f4; --ink:#1c1b17; --txt:#4a4842; --mut:#6b6862;
-  --line:rgba(28,27,23,.10); --card:#fff;
+  --line:rgba(28,27,23,.16); --card:#fff;
   --acc:#e5fe54; --acc-ink:#1c1b17;
   --ok-bg:#d7ffb8; --ok-tx:#58a700; --ok-bd:#a5ed6e;
   
@@ -24,7 +24,7 @@ nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid
 .menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-width:44px;min-height:44px;justify-content:center;font-size:18px}
 .menu summary::-webkit-details-marker{display:none}
 .menu{display:none}
-@media(max-width:900px){.hero{gap:16px}.menu{display:inline-flex}.navlinks{display:none}.menu summary{font-size:22px}main{padding:32px 16px 64px}.cta{margin:16px 0}.count{margin-bottom:16px}}
+@media(max-width:900px){.hero{gap:16px}.menu{display:inline-flex;margin-left:auto}.navlinks{display:none}.menu summary{font-size:22px}main{padding:32px 16px 64px}.cta{margin:16px 0}.count{margin-bottom:16px}}
 main{max-width:1280px;margin:0 auto;padding:64px 24px 96px}
 h1{font:600 clamp(40px,5.4vw,64px)/1.15 var(--serif);letter-spacing:-.02em;color:var(--ink);margin:0 0 16px;max-width:18ch}
 h1 b{font-weight:600;color:var(--ink)}
@@ -74,16 +74,17 @@ footer{border-top:1px solid var(--line);padding:32px 24px;text-align:center;font
 .heroq .opt{box-shadow:none;margin-top:8px}
 .heroq-stats{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:13px;color:var(--mut)}
 .count{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;
-  color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:8px 12px;margin-bottom:24px}
+  color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:10px 14px;margin-bottom:24px}
 .free{width:100%;max-width:520px;margin:32px 0 0;padding:14px 16px;border:1px solid var(--line);
   border-radius:12px;background:var(--card);font:400 15px/1.4 var(--sans);color:var(--ink)}
 .free:focus{outline:2px solid var(--ink);outline-offset:2px}
+.free::placeholder{color:var(--txt)}
 .go{position:absolute;right:20px;top:20px;color:var(--mut);transition:transform .15s}
 .card{position:relative}
 .card:hover .go{transform:translateX(4px);color:var(--ink)}
 .btn.ghost{border-color:rgba(28,27,23,.35)}
 h1{text-wrap:balance}
-.q img,.qtext img{max-width:100%;border-radius:12px;border:1px solid var(--line);filter:saturate(.4) contrast(1.15)}
+.q img,.qtext img{max-width:100%;border-radius:12px;border:1px solid var(--line);filter:saturate(.4) contrast(1.25)}
 .bankbar .pill{padding:10px 14px;font-size:13px}
 @media(max-width:900px){.hero{grid-template-columns:1fr}}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -92,7 +93,7 @@ h1{text-wrap:balance}
   padding:16px 0;margin-top:24px;display:flex;justify-content:flex-end}
 .btn.big{padding:16px 28px;font-size:16px}
 .pill{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;
-  border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--ink);background:var(--card)}
+  border:1px solid var(--line);border-radius:999px;padding:10px 14px;color:var(--ink);background:var(--card)}
 .list{display:flex;flex-direction:column;gap:8px;margin-top:32px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--card);
   border:1px solid var(--line);border-radius:16px;padding:16px 24px}

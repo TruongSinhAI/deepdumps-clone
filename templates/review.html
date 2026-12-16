@@ -15,7 +15,7 @@
     {% endfor %}
   {% endif %}
   <div class="ans"><b>Đáp án:</b> {{ q.exam_ans|safe }}</div>
-  {% if q.exam_ans_desc %}<div class="exp">{{ q.exam_ans_desc|safe }}</div>{% endif %}
+  {% if q.exam_ans_desc %}<div class="exp">{{ q.exam_ans_desc|qbul|safe }}</div>{% endif %}
 </div>
 {% endfor %}
 <a class="btn" href="{{ url_for('practice', stream=stream, paperid=paperid, n=10) }}">Làm lại bộ 10 câu</a>

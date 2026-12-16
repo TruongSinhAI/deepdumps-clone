@@ -19,7 +19,7 @@
     <span class="ans">Đáp án: {{ q.exam_ans|safe }}</span>
     <button class="btn ghost sm" type="button" onclick="tg(this)">Hiện giải thích</button>
   </div>
-  {% if q.exam_ans_desc %}<div class="exp hid">{{ q.exam_ans_desc|safe }}</div>{% endif %}
+  {% if q.exam_ans_desc %}<div class="exp hid">{{ q.exam_ans_desc|qbul|safe }}</div>{% endif %}
 </div>
 {% endfor %}
 <div class="pager">

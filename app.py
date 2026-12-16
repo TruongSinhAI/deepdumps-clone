@@ -86,6 +86,10 @@ def qhtml(h):
     h = h.replace("⇒", "•")
     return h
 
+@app.template_filter("qbul")
+def qbul(h):
+    return (h or "").replace("⇒", "•")
+
 def login_required(f):
     def w(*a, **k):
         if not session.get("u"):

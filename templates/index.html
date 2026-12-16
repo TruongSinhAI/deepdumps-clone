@@ -13,7 +13,7 @@
     <span class="qnum">SAMPLE · EN</span>
     <div class="qtext">{{ sq.exam_que|qhtml|safe }}</div>
     {% for o in sq.opts[:2] %}<div class="opt"><span class="k">{{ 'ABCDE'[loop.index0] }}</span><span>{{ o[2:] if o[:1] in 'ABCDE' and o[1:2]=='.' else o }}</span></div>{% endfor %}
-    <div class="heroq-stats">Đồng bộ mỗi 6 giờ từ nguồn công khai · 89 provider đang theo dõi</div>
+    <div class="heroq-stats">Đồng bộ mỗi 6 giờ từ nguồn công khai</div>
   </div>
   {% endif %}
 </div>
