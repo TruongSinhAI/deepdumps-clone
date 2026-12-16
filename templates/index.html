@@ -14,12 +14,16 @@
   </div>
   {% endif %}
 </div>
+<input class="free" id="pf" placeholder="Lọc provider… ví dụ microsoft, aws, cisco" oninput="filterP(this.value)">
 <div class="grid">
 {% for s in streams %}
-<a class="card" href="{{ url_for('exams', stream=s.value) }}">
+<a class="card" href="{{ url_for('exams', stream=s.value) }}" data-n="{{ s.key|lower }}">
   <b>{{ s.key }}</b><span>{{ s.count }} exams</span>
   <span class="go">→</span>
 </a>
 {% endfor %}
 </div>
+<script>
+function filterP(v){v=v.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.dataset.n.includes(v)?'':'none';});}
+</script>
 {% endblock %}
