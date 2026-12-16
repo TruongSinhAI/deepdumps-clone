@@ -28,9 +28,14 @@
 </div>
 {% endfor %}
 <div class="pager">
+  {% if preview %}
+  <a class="btn" href="/shop">Mua pack đủ {{ tot }} câu</a>
+  <a class="btn ghost" href="{{ url_for('login') }}">Login đọc hết</a>
+  {% else %}
   {% if page>1 %}<a class="btn ghost" href="?page={{ page-1 }}">← Trước</a>{% endif %}
   <span class="pill">Trang {{ page }}/{{ pages }}</span>
   {% if page<pages %}<a class="btn ghost" href="?page={{ page+1 }}">Sau →</a>{% endif %}
+  {% endif %}
 </div>
 <script>
 function tg(b){b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")=="true"?"false":"true");var e=b.closest(".q").querySelector(".exp");if(!e)return;e.classList.toggle('hid');b.textContent=e.classList.contains('hid')?'Hiện giải thích':'Ẩn giải thích';}

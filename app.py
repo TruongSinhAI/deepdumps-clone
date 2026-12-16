@@ -223,11 +223,12 @@ def sitemap():
     rows = db().execute("SELECT stream, paperid, COUNT(*) c FROM questions GROUP BY stream, paperid HAVING c>=40").fetchall()
     urls = ["https://dumps.truongsinhai.id.vn/", "https://dumps.truongsinhai.id.vn/shop"]
     for r in rows:
-        urls.append(f"https://dumps.truongsinhai.id.vn/{r['stream']}/{r['paperid']}/all")
+        urls.append(f"https://dumps.truongsinhai.id.vn/{r['stream']}/{r['paperid']}/preview")
     body = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
     return app.response_class(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>', mimetype="application/xml")
 
 @app.route("/<stream>/<paperid>/all")
+@login_required
 def full_bank(stream, paperid):
     page = max(int(request.args.get("page", 1)), 1)
     per = 100
@@ -242,6 +243,19 @@ def full_bank(stream, paperid):
     pages = max((tot + per - 1) // per, 1)
     return render_template("all.html", stream=stream, paperid=paperid, qs=qs,
                            page=page, pages=pages, tot=tot)
+
+@app.route("/<stream>/<paperid>/preview")
+def preview(stream, paperid):
+    tot = db().execute("SELECT COUNT(*) c FROM questions WHERE stream=? AND paperid=?",
+                       (stream, paperid)).fetchone()["c"]
+    rows = db().execute(
+        "SELECT * FROM questions WHERE stream=? AND paperid=? ORDER BY qnum LIMIT 20",
+        (stream, paperid)).fetchall()
+    qs = []
+    for q in rows:
+        d = dict(q); d["opts"] = options_of(q); qs.append(d)
+    return render_template("all.html", stream=stream, paperid=paperid, qs=qs,
+                           page=1, pages=1, tot=tot, preview=True)
 
 @app.route("/<stream>/<paperid>/review/<int:qid>")
 @login_required
