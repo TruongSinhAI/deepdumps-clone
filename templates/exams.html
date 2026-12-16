@@ -3,6 +3,9 @@
 <h1>{{ stream|title }} <span class="pill">{{ papers|length }} exams</span></h1>
 <p class="sub">Chọn exam để luyện — câu hỏi random, chấm điểm + giải thích ngay.</p>
 <div class="list">
+{% if not papers %}
+<p class="sub">Chưa có đề nào cho provider này — quay lại chọn provider khác ở <a href="{{ url_for('index') }}">trang chủ</a>.</p>
+{% else %}
 {% for p in papers %}
 <div class="row">
   <div><b>{{ p.papername }}</b><div class="meta">{{ p.papertitle }} · {{ p.fetched }} câu{% if last.get(p.paperid) %} · lần gần {{ last[p.paperid][0] }}/{{ last[p.paperid][1] }}{% endif %}</div></div>
@@ -13,5 +16,6 @@
   </div>
 </div>
 {% endfor %}
+{% endif %}
 </div>
 {% endblock %}

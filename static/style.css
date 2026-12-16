@@ -78,5 +78,14 @@ h1{text-wrap:balance}
 .q img,.qtext img{max-width:100%;border-radius:12px;border:1px solid var(--line)}
 @media(max-width:900px){.hero{grid-template-columns:1fr}}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.q{scroll-margin-top:88px}
+.submitbar{position:sticky;bottom:0;background:linear-gradient(to top,var(--bg) 70%,transparent);
+  padding:16px 0;margin-top:24px;display:flex;justify-content:flex-end}
+.btn.big{padding:16px 28px;font-size:16px}
 .pill{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;
   border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--ink);background:var(--card)}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:32px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--card);
+  border:1px solid var(--line);border-radius:16px;padding:16px 24px}
+.row b{font-size:16px;color:var(--ink)}
+.meta{font-size:13px;color:var(--mut);margin-top:4px}
