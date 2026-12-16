@@ -119,3 +119,5 @@ footer{border-top:1px solid var(--line);color:var(--dim);text-align:center;paddi
 .ck{margin-left:auto;color:var(--ok);font-weight:800}
 .opts .opt span{overflow-wrap:anywhere}
 body{overflow-x:hidden}
+
+@media print{nav,.bar,.pager,.btn{display:none}body{background:#fff;color:#000}.q{border:1px solid #999;box-shadow:none}}
