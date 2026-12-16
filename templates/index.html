@@ -2,7 +2,7 @@
 {% block body %}
 <div class="hero">
   <div>
-  <span class="count">{{ "{:,} câu hỏi · {:,} đề · {} provider".format(tot, np, streams|length) }}</span>
+  <span class="count">{{ "{:,} câu · {:,} đề · {} provider".format(tot, np, streams|length) }}</span>
   <h1>Ngân hàng đề thi <b>mở cho mọi provider</b> — luyện như thi thật.</h1>
   <p class="sub">Chọn provider, lấy bộ câu hỏi đầy đủ kèm đáp án + giải thích, làm mock test 10–200 câu và chấm điểm ngay.</p>
   <div class="cta"><a class="btn" href="{{ url_for('exams', stream='microsoft') }}">Bắt đầu luyện thi</a>
@@ -10,7 +10,7 @@
   </div>
   {% if sq %}
   <div class="heroq">
-    <span class="qnum">SAMPLE</span>
+    <span class="qnum">SAMPLE · EN</span>
     <div class="qtext">{{ sq.exam_que|qhtml|safe }}</div>
     {% for o in sq.opts[:2] %}<div class="opt"><span class="k">{{ 'ABCDE'[loop.index0] }}</span><span>{{ o }}</span></div>{% endfor %}
   </div>

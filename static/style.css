@@ -1,7 +1,7 @@
 /* Exam Press v2 — warm editorial. Rules: 8px spacing grid, rem type scale 1.25,
    one accent (lemon), hairlines not shadows, duolingo quiz tokens, 65ch measure. */
 :root{
-  --bg:#f7f7f4; --ink:#1c1b17; --txt:#4a4842; --mut:#8a877e;
+  --bg:#f7f7f4; --ink:#1c1b17; --txt:#4a4842; --mut:#6b6862;
   --line:rgba(28,27,23,.10); --card:#fff;
   --acc:#e5fe54; --acc-ink:#1c1b17;
   --ok-bg:#d7ffb8; --ok-tx:#58a700; --ok-bd:#a5ed6e;
@@ -16,10 +16,10 @@ nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid
 .navin{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;gap:24px;align-items:center}
 .brand{font:600 17px/1 var(--serif);letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
 .navlinks{margin-left:auto;display:flex;gap:8px}
-.navlinks a{padding:8px 12px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500}
+.navlinks a{padding:10px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500}
 .navlinks a:hover{background:rgba(28,27,23,.06)}
 main{max-width:1200px;margin:0 auto;padding:64px 24px 96px}
-h1{font:600 clamp(40px,5.4vw,64px)/1.05 var(--serif);letter-spacing:-.02em;color:var(--ink);margin:0 0 16px;max-width:18ch}
+h1{font:600 clamp(40px,5.4vw,64px)/1.15 var(--serif);letter-spacing:-.02em;color:var(--ink);margin:0 0 16px;max-width:18ch}
 h1 b{font-weight:600;color:var(--mut)}
 h2{font:600 32px/1.15 var(--serif);letter-spacing:-.015em;color:var(--ink);margin:0 0 8px}
 .sub{font-size:16px;line-height:1.5;max-width:65ch;margin:0 0 32px}
@@ -37,7 +37,7 @@ h2{font:600 32px/1.15 var(--serif);letter-spacing:-.015em;color:var(--ink);margi
 .card b{display:block;font:600 17px/1.2 var(--sans);color:var(--ink);margin-bottom:8px}
 .card .sub,.card p{margin:0;font-size:14px;color:var(--mut)}
 .q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:0 0 16px}
-.qnum{font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+.qnum{font:700 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0 0 12px}
 .qtext{font-size:17px;line-height:1.55;color:var(--ink);margin:0 0 16px;max-width:70ch}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #e5e5e5;border-radius:12px;
@@ -63,11 +63,11 @@ footer{border-top:1px solid var(--line);padding:32px 24px;text-align:center;font
 /* v2.1 fixes */
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
 .heroq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.heroq .qtext{font-size:15px;margin:12px 0}
+.heroq .qtext{font-size:15px;margin:12px 0;max-width:60ch;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .heroq .opt{box-shadow:none;margin-top:8px}
 .count{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;
   color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:8px 12px;margin-bottom:24px}
-.free{width:100%;max-width:520px;margin:48px 0 0;padding:14px 16px;border:1px solid var(--line);
+.free{width:100%;max-width:520px;margin:32px 0 0;padding:14px 16px;border:1px solid var(--line);
   border-radius:12px;background:var(--card);font:400 15px/1.4 var(--sans);color:var(--ink)}
 .free:focus{outline:2px solid var(--ink);outline-offset:2px}
 .go{position:absolute;right:20px;top:20px;color:var(--mut);transition:transform .15s}
@@ -77,3 +77,6 @@ footer{border-top:1px solid var(--line);padding:32px 24px;text-align:center;font
 h1{text-wrap:balance}
 .q img,.qtext img{max-width:100%;border-radius:12px;border:1px solid var(--line)}
 @media(max-width:900px){.hero{grid-template-columns:1fr}}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pill{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--ink);background:var(--card)}
