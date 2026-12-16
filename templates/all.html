@@ -9,7 +9,7 @@
   {% if q.opts %}
     <div class="opts">
     {% for o in q.opts %}
-      <div class="opt {{ 'pick' if o[:2]==q.exam_ans[:2] }}"><span class="k">{{ 'ABCDE'[loop.index0] }}</span><span>{{ o }}</span>{% if o[:2]==q.exam_ans[:2] %}<b class="ck">✓</b>{% endif %}</div>
+      <div class="opt {{ 'pick' if o[:1]==q.exam_ans[:1] }}"><span class="k">{{ 'ABCDE'[loop.index0] }}</span><span>{{ o }}</span>{% if o[:1]==q.exam_ans[:1] %}<b class="ck">✓</b>{% endif %}</div>
     {% endfor %}
     </div>
   {% endif %}
