@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block body %}
 <h1>{{ paperid|upper }} <span class="pill">Full bank · {{ tot }} câu</span></h1>
-<p class="sub">Toàn bộ ngân hàng câu hỏi kèm đáp án + giải thích. Bấm từng câu để mở giải thích.</p>
+<p class="sub">Toàn bộ ngân hàng câu hỏi kèm đáp án + giải thích. Dùng nút "Hiện giải thích" trên từng câu.</p>
 {% for q in qs %}
 <div class="q bank">
   <span class="qnum">Q{{ (page-1)*100 + loop.index }}</span>
@@ -9,7 +9,7 @@
   {% if q.opts %}
     <div class="opts">
     {% for o in q.opts %}
-      <div class="opt {{ 'pick' if o[:2]==q.exam_ans[:2] }}"><span class="k">{{ 'ABCDE'[loop.index0] }}</span><span>{{ o }}</span></div>
+      <div class="opt {{ 'pick' if o[:2]==q.exam_ans[:2] }}"><span class="k">{{ 'ABCDE'[loop.index0] }}</span><span>{{ o }}</span>{% if o[:2]==q.exam_ans[:2] %}<b class="ck">✓</b>{% endif %}</div>
     {% endfor %}
     </div>
   {% endif %}
@@ -26,7 +26,7 @@
   {% if page<pages %}<a class="btn ghost" href="?page={{ page+1 }}">Sau →</a>{% endif %}
 </div>
 <script>
-function tg(b){var e=b.nextElementSibling;while(e&&!e.classList.contains('exp'))e=e.nextElementSibling;
+function tg(b){b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")=="true"?"false":"true");var e=b.nextElementSibling;while(e&&!e.classList.contains('exp'))e=e.nextElementSibling;
 if(!e)return;e.classList.toggle('hid');b.textContent=e.classList.contains('hid')?'Hiện giải thích':'Ẩn giải thích';}
 </script>
 {% endblock %}
