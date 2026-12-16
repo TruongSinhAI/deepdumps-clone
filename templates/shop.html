@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block body %}
 <h1>Question packs</h1>
-<p class="sub">Tất cả câu hỏi + đáp án + giải thích của một stream, đóng zip, mở bằng trình duyệt hoặc in ra. Mua một lần, dùng mãi.</p>
+<p class="sub">Every question + answer + explanation of one exam, zipped, opens in any browser or prints. Buy once, keep forever. 10 free questions inside every pack.</p>
 <div class="grid">
 {% for p in packs %}
 <div class="card"><b>{{ p.name }}</b><p class="sub">{{ p.n }} câu · zip {{ p.size }}</p>
-<a class="btn" href="/packs/{{ p.file }}">Tải {{ p.price }}</a></div>
+{% if p.url %}<a class="btn" href="{{ p.url }}" target="_blank">Buy {{ p.price }} trên Gumroad</a>{% else %}<a class="btn" href="/packs/{{ p.file }}">Tải {{ p.price }}</a>{% endif %}</div>
 {% endfor %}
 </div>
-<p class="sub">Thanh toán: chuyển khoản/Momo — gửi biên nhận, tôi mở link tải trong 5 phút. Gumroad đang làm.</p>
+<p class="sub">Thanh toán qua Gumroad (card/PayPal) — link tải giao ngay. Pack mới thêm hằng ngày.</p>
 {% endblock %}

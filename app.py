@@ -1,4 +1,4 @@
-import os, re, sqlite3, random, html
+import os, re, sqlite3, random, html, json
 from flask import Flask, g, render_template, request, redirect, url_for, session, abort
 
 DB = os.environ.get("DB_PATH", "/data/deepdumps.db")
@@ -174,12 +174,23 @@ def shop():
     d = os.path.join(os.path.dirname(__file__), 'packs')
     prices = {'cisco':'19$','microsoft':'14$','vmware':'12$','dell':'12$','fortinet':'12$'}
     names = {'cisco':'Cisco','microsoft':'Microsoft','vmware':'VMware','dell':'Dell','fortinet':'Fortinet'}
+    man = {}
+    try:
+        man = {m["name"]: m for m in json.load(open(os.path.join(d, "manifest.json")))}
+    except Exception:
+        pass
+    perm = {}
+    try:
+        perm = json.load(open(os.path.join(d, "permalinks.json")))
+    except Exception:
+        pass
     packs = []
-    for f in sorted(os.listdir(d)):
-        if not f.endswith('.zip'): continue
-        k = f[:-4]
-        packs.append({'name': names.get(k,k), 'file': f, 'price': prices.get(k,'9$'),
-                      'size': f"{os.path.getsize(os.path.join(d,f))//1024} KB"})
+    for name, m in sorted(man.items(), key=lambda kv: -kv[1]["n"]):
+        packs.append({'name': name, 'file': m["file"], 'n': m["n"],
+                      'price': '15$' if m["n"] >= 100 else '12$',
+                      'url': perm.get(name, ''),
+                      'size': (f"{os.path.getsize(os.path.join(d, m['file']))//1024} KB"
+                               if os.path.exists(os.path.join(d, m['file'])) else 'zip')})
     return render_template('shop.html', packs=packs)
 
 @app.route("/packs/<path:f>")
