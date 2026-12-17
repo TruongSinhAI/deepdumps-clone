@@ -12,6 +12,7 @@
   <div style="display:flex;gap:8px">
     <a class="btn" href="{{ url_for('practice', stream=stream, paperid=p.paperid, n=10) }}">Practice 10</a>
     <a class="btn ghost" href="{{ url_for('practice', stream=stream, paperid=p.paperid, n=50) }}">50</a>
+    <a class="btn ghost" href="/{{ stream }}/{{ p.paperid }}/preview">Xem thử</a>
     <a class="btn ghost" href="{{ url_for('full_bank', stream=stream, paperid=p.paperid) }}">Full bank</a>
   </div>
 </div>

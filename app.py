@@ -214,6 +214,10 @@ def search():
         rows = qs
     return render_template("search.html", q=q, qs=rows)
 
+@app.route("/<key>.txt")
+def indexnow_key(key):
+    return "dumps-truongsinhai-20261216\n"
+
 @app.route("/robots.txt")
 def robots():
     return "User-agent: *\nAllow: /\nSitemap: https://dumps.truongsinhai.id.vn/sitemap.xml\n"
