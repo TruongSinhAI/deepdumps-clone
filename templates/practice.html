@@ -2,6 +2,7 @@
 {% block body %}
 <h1>{{ paperid|upper }} <span class="pill">{{ qs|length }} câu</span></h1>
 <p class="sub">Mock test — chọn đáp án rồi Submit để xem điểm + giải thích.</p>
+<p class="sub" style="margin:6px 0">📦 Muốn pack đầy đủ + giải thích chi tiết? <a href="/shop">Mua trên Gumroad</a> — 10 câu free nằm sẵn trong pack.</p>
 <div class="bar"><i id="pb"></i></div>
 <form method="post" action="{{ url_for('submit', stream=stream, paperid=paperid) }}" id="f">
 {% for q in qs %}
